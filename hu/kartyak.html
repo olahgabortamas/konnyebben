@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Üzenetkártyák · Könnyebben</title><link rel="stylesheet" href="../assets/site.css?v=11"><script defer src="../assets/cards.js?v=1"></script><script defer src="../assets/focus.js?v=11"></script><link rel="icon" href="../assets/smile.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/cards.css"></head>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Üzenetkártyák · Könnyebben</title><link rel="stylesheet" href="../assets/site.css?v=11"><script defer src="../assets/cards.js?v=2"></script><script defer src="../assets/focus.js?v=11"></script><link rel="icon" href="../assets/smile.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/cards.css?v=2"></head>
 <body><a class="skip" href="#tartalom">Ugrás a tartalomra</a><header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav aria-label="Főmenü"><a href="./#eszkozok">← Eszköztár</a></nav></div></header>
 <main id="tartalom" class="tool board-page">
   <h1>Üzenetkártyák</h1>
   <div class="board-layout">
     <section class="display-card" aria-label="Kiválasztott üzenet">
+      <div id="preview-art" aria-hidden="true"></div>
       <output id="message" aria-live="polite">Válassz egy kártyát!</output>
       <div id="actions" hidden>
         <div class="controls">
@@ -33,6 +34,7 @@
   <div class="reader-layout">
     <div class="controls"><button id="leave">← Vissza</button><button id="fullscreen">Teljes képernyő</button></div>
     <p id="focus-status" role="status"></p>
+    <div id="large-art" aria-hidden="true"></div>
     <p id="focus-text" tabindex="-1" aria-live="polite"></p>
     
   </div>

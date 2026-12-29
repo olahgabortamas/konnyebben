@@ -1,255 +1,63 @@
 const topics = {
   "Gyors válaszok": [
-    [
-      "igen",
-      "✓",
-      "Igen."
-    ],
-    [
-      "nem",
-      "✕",
-      "Nem."
-    ],
-    [
-      "varj",
-      "✋",
-      "Kérlek, várj egy kicsit."
-    ],
-    [
-      "segits",
-      "🆘",
-      "Segítséget kérek."
-    ],
-    [
-      "stop",
-      "🛑",
-      "Állj meg, kérlek!"
-    ],
-    [
-      "kosz",
-      "♡",
-      "Köszönöm."
-    ]
+    ["igen","Igen."],
+    ["nem","Nem."],
+    ["varj","Kérlek, várj egy kicsit."],
+    ["segits","Segítséget kérek."],
+    ["stop","Állj meg, kérlek!"],
+    ["kosz","Köszönöm."]
   ],
   "Beszélgetés": [
-    [
-      "lassan",
-      "🐢",
-      "Kérlek, beszélj lassabban."
-    ],
-    [
-      "ujra",
-      "↻",
-      "Megismételnéd, kérlek?"
-    ],
-    [
-      "ido",
-      "⌛",
-      "Több időre van szükségem."
-    ],
-    [
-      "nemertem",
-      "❓",
-      "Nem értem."
-    ],
-    [
-      "ird",
-      "✍️",
-      "Kérlek, írd le."
-    ],
-    [
-      "mutasd",
-      "👉",
-      "Megmutatnád?"
-    ],
-    [
-      "mas",
-      "💬",
-      "Másra gondoltam."
-    ],
-    [
-      "kerdes",
-      "☝️",
-      "Kérdezni szeretnék."
-    ],
-    [
-      "bizonytalan",
-      "🤔",
-      "Nem vagyok biztos benne."
-    ],
-    [
-      "vege",
-      "👋",
-      "Most szeretném befejezni a beszélgetést."
-    ]
+    ["lassan","Kérlek, beszélj lassabban."],
+    ["ujra","Megismételnéd, kérlek?"],
+    ["ido","Több időre van szükségem."],
+    ["nemertem","Nem értem."],
+    ["ird","Kérlek, írd le."],
+    ["mutasd","Megmutatnád?"],
+    ["mas","Másra gondoltam."],
+    ["kerdes","Kérdezni szeretnék."],
+    ["bizonytalan","Nem vagyok biztos benne."],
+    ["vege","Most szeretném befejezni a beszélgetést."]
   ],
   "Szükségletek": [
-    [
-      "viz",
-      "💧",
-      "Kérek egy pohár vizet."
-    ],
-    [
-      "etel",
-      "🍽️",
-      "Éhes vagyok."
-    ],
-    [
-      "mosdo",
-      "🚻",
-      "Szeretnék kimenni a mosdóba."
-    ],
-    [
-      "pihenes",
-      "🛏️",
-      "Pihenni szeretnék."
-    ],
-    [
-      "hideg",
-      "🧣",
-      "Fázom."
-    ],
-    [
-      "meleg",
-      "☀️",
-      "Melegem van."
-    ],
-    [
-      "csend",
-      "🔇",
-      "Csendre van szükségem."
-    ],
-    [
-      "feny",
-      "💡",
-      "Túl erős a fény."
-    ]
+    ["viz","Kérek egy pohár vizet."],
+    ["etel","Éhes vagyok."],
+    ["mosdo","Szeretnék kimenni a mosdóba."],
+    ["pihenes","Pihenni szeretnék."],
+    ["hideg","Fázom."],
+    ["meleg","Melegem van."],
+    ["csend","Csendre van szükségem."],
+    ["feny","Túl erős a fény."]
   ],
   "Érzések": [
-    [
-      "jo",
-      "🙂",
-      "Jól érzem magam."
-    ],
-    [
-      "orom",
-      "😊",
-      "Örülök."
-    ],
-    [
-      "szomoru",
-      "😢",
-      "Szomorú vagyok."
-    ],
-    [
-      "felek",
-      "😟",
-      "Félek."
-    ],
-    [
-      "faradt",
-      "🥱",
-      "Fáradt vagyok."
-    ],
-    [
-      "duhos",
-      "😠",
-      "Dühös vagyok."
-    ],
-    [
-      "egyedul",
-      "🚪",
-      "Egy kicsit egyedül szeretnék lenni."
-    ],
-    [
-      "maradj",
-      "🤝",
-      "Kérlek, maradj velem."
-    ]
+    ["jo","Jól érzem magam."],
+    ["orom","Örülök."],
+    ["szomoru","Szomorú vagyok."],
+    ["felek","Félek."],
+    ["faradt","Fáradt vagyok."],
+    ["duhos","Dühös vagyok."],
+    ["egyedul","Egy kicsit egyedül szeretnék lenni."],
+    ["maradj","Kérlek, maradj velem."]
   ],
   "Fájdalom": [
-    [
-      "faj",
-      "⚡",
-      "Fáj valamim."
-    ],
-    [
-      "fej",
-      "🤕",
-      "Fáj a fejem."
-    ],
-    [
-      "has",
-      "⚡",
-      "Fáj a hasam."
-    ],
-    [
-      "fog",
-      "🦷",
-      "Fáj a fogam."
-    ],
-    [
-      "kez",
-      "✋",
-      "Fáj a kezem."
-    ],
-    [
-      "lab",
-      "🦶",
-      "Fáj a lábam."
-    ],
-    [
-      "hat",
-      "⚡",
-      "Fáj a hátam."
-    ],
-    [
-      "orvos",
-      "🩺",
-      "Orvost szeretnék hívni."
-    ]
+    ["faj","Fáj valamim."],
+    ["fej","Fáj a fejem."],
+    ["has","Fáj a hasam."],
+    ["fog","Fáj a fogam."],
+    ["kez","Fáj a kezem."],
+    ["lab","Fáj a lábam."],
+    ["hat","Fáj a hátam."],
+    ["orvos","Orvost szeretnék hívni."]
   ],
   "Útközben": [
-    [
-      "haza",
-      "🏠",
-      "Haza szeretnék menni."
-    ],
-    [
-      "merre",
-      "🗺️",
-      "Merre kell mennem?"
-    ],
-    [
-      "ules",
-      "🪑",
-      "Szeretnék leülni."
-    ],
-    [
-      "telefon",
-      "📞",
-      "Szeretnék felhívni valakit."
-    ],
-    [
-      "busz",
-      "🚌",
-      "Hol van a buszmegálló?"
-    ],
-    [
-      "jegy",
-      "🎫",
-      "Jegyet szeretnék venni."
-    ],
-    [
-      "ar",
-      "🏷️",
-      "Mennyibe kerül?"
-    ],
-    [
-      "fizetes",
-      "💳",
-      "Kártyával szeretnék fizetni."
-    ]
+    ["haza","Haza szeretnék menni."],
+    ["merre","Merre kell mennem?"],
+    ["ules","Szeretnék leülni."],
+    ["telefon","Szeretnék felhívni valakit."],
+    ["busz","Hol van a buszmegálló?"],
+    ["jegy","Jegyet szeretnék venni."],
+    ["ar","Mennyibe kerül?"],
+    ["fizetes","Kártyával szeretnék fizetni."]
   ]
 };
 
@@ -286,13 +94,26 @@ function refreshFavorite() {
   byId("favorite").textContent = starred ? "★ Kivétel a kedvencekből" : "☆ Kedvencekhez";
 }
 
+function pictogram(id) {
+  const img = document.createElement("img");
+  img.alt = "";
+  img.src = "../assets/card-pictures/" + id + ".svg";
+  img.draggable = false;
+  return img;
+}
+
 function choose(card) {
   silence();
   selected = card;
+  for (const target of ["preview-art", "large-art"]) {
+    const frame = byId(target);
+    frame.replaceChildren();
+    if (card?.[0]) frame.append(pictogram(card[0]));
+  }
   byId("actions").hidden = !card;
   byId("clear").disabled = !card;
   byId("focus-start").disabled = !card;
-  byId("message").textContent = card ? card[2] : "Válassz egy kártyát!";
+  byId("message").textContent = card ? card[1] : "Válassz egy kártyát!";
   byId("speech-info").textContent = "";
   refreshFavorite();
   for (const button of document.querySelectorAll("[data-message]")) {
@@ -303,13 +124,10 @@ function choose(card) {
 function fill(container, entries) {
   container.replaceChildren();
   for (const card of entries) {
-    const [id, symbol, label] = card;
+    const [id, label] = card;
     const button = document.createElement("button");
     button.dataset.message = id;
-    const icon = document.createElement("span");
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = symbol;
-    button.append(icon, document.createTextNode(label));
+    button.append(pictogram(id), document.createTextNode(label));
     button.setAttribute("aria-pressed", String(selected?.[0] === id));
     button.onclick = () => choose(card);
     container.append(button);
@@ -351,7 +169,7 @@ byId("write").onsubmit = event => {
     field.reportValidity();
     return;
   }
-  choose([null, "", field.value.trim()]);
+  choose([null, field.value.trim()]);
   field.value = "";
   byId("speak").focus();
 };
@@ -366,7 +184,7 @@ byId("stop").onclick = () => {
   if (restore) byId("speak").focus();
 };
 byId("speak").onclick = async () => {
-  const [id, , text] = selected;
+  const [id, text] = selected;
   const info = byId("speech-info");
   info.textContent = "";
   const voice = window.speechSynthesis?.getVoices().find(v => /^hu(-|_|$)/i.test(v.lang));

@@ -35,3 +35,17 @@
   .choices button,.choices textarea{scroll-margin-top:16rem}
 }
 @media(max-height:600px){.display-card{position:static}}
+.board-page button[data-message] img{width:clamp(4rem,6.6vw,5.75rem);height:auto;flex:none}
+.board-page button[data-message]{overflow-wrap:anywhere;min-width:0}
+#preview-art,#large-art{text-align:center;line-height:0}
+#preview-art:empty,#large-art:empty{display:none}
+#preview-art img{width:min(9rem,19dvh);margin-bottom:.75rem}
+#large-art img{width:min(18rem,32dvh,75vw)}
+#large-art:not(:empty){margin:auto auto 0}
+#large-art:not(:empty)+#focus-text{margin-top:0}
+@media(max-width:850px){
+  .board-page button[data-message] img{width:clamp(4.5rem,22vw,6rem)}
+  .display-card:has(#preview-art img){display:grid;grid-template-columns:3.5rem minmax(0,1fr);align-items:center;gap:.45rem}
+  #preview-art img{width:100%;margin:0}
+  #actions{grid-column:1/-1}
+}
