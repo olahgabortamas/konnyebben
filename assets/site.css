@@ -35,3 +35,7 @@ small{font-size:.68rem;letter-spacing:.13em;font-weight:bold;color:#496452}h2{fo
 #next-task{font-size:1.35rem;font-weight:bold;overflow-wrap:anywhere}
 .cards a[href="napirend.html"] i{background:#ffedbf}
 @media(min-width:950px){#eszkozok .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#source{display:block;width:100%;margin:.8rem 0;font:inherit;padding:.75rem;border:1px solid var(--green);border-radius:.5rem}
+#sample{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+#mode[aria-pressed=true]{box-shadow:inset 0 0 0 3px #edcd82}
+#lines[hidden]{display:none}
