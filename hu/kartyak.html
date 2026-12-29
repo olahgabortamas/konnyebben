@@ -1,4 +1,11 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Üzenetkártyák · Könnyebben</title><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/tools.js"></script></head>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Üzenetkártyák · Könnyebben</title><link rel="stylesheet" href="../assets/site.css?v=2"><script defer src="../assets/tools.js?v=2"></script></head>
 <body><a class="skip" href="#tartalom">Ugrás a tartalomra</a><header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav aria-label="Főmenü"><a href="./#eszkozok">Eszköztár</a></nav></div></header>
-<main id="tartalom" class="tool"><a href="./#eszkozok">← Vissza az eszköztárhoz</a><h1>Üzenetkártyák</h1><p>Válassz egy mondatot, majd mutasd meg a képernyőt annak, akivel beszélgetsz.</p><div class="panel"><output id="message" aria-live="polite">Üzenet kiválasztása</output><div class="controls" data-interactive hidden><button data-message>Igen.</button><button data-message>Nem.</button><button data-message>Kérlek, várj egy kicsit.</button><button data-message>Segítséget kérek.</button><button data-message>Köszönöm.</button></div><noscript>A kártyák kiválasztásához engedélyezd a JavaScriptet.</noscript></div></main><footer>Könnyebben · Az Easier for All magyar kiadása</footer></body></html>
+<main id="tartalom" class="tool"><a href="./#eszkozok">← Vissza az eszköztárhoz</a><h1>Üzenetkártyák</h1><p>Válassz egy mondatot, majd mutasd meg a képernyőt annak, akivel beszélgetsz.</p><div class="panel"><output id="message" aria-live="polite">Üzenet kiválasztása</output><div class="controls" data-interactive hidden><button data-message>Igen.</button><button data-message>Nem.</button><button data-message>Kérlek, várj egy kicsit.</button><button data-message>Segítséget kérek.</button><button data-message>Köszönöm.</button></div><div data-interactive hidden>
+<div class="controls"><button id="speak" disabled>Felolvasás</button><button id="stop" disabled>Leállítás</button><button id="clear" disabled>Üzenet törlése</button></div>
+<p id="speech-info" role="status"></p>
+<form id="custom"><label for="phrase">Saját üzenet</label>
+<textarea id="phrase" rows="3" maxlength="300" required></textarea>
+<button>Üzenet megjelenítése</button></form>
+</div><noscript>A kártyák kiválasztásához engedélyezd a JavaScriptet.</noscript></div></main><footer>Könnyebben · Az Easier for All magyar kiadása</footer></body></html>
+
