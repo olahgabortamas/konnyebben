@@ -31,6 +31,8 @@
     return '<button type="button" class="' + cls + '" data-action="' + action + '" aria-label="' + label + '">' + content + '</button>';
   }
   const back = control("back", "Vissza", icon("back"));
+  const mobile = createMobileSimulator({screen,go,icon,control,note,back});
+  const expanded = () => ![5,7,8].includes(id);
   const home = control("home", "Kezdőképernyő", '<span class="gesture"></span>');
   const contacts = ["Anna", "Béla", "Éva", "Gábor"];
   const pad = n => String(n).padStart(2, "0");
@@ -63,12 +65,13 @@
     minute = 30;
     practice.classList.add("simulating");
     panel.hidden = false;
-    go(id === 7 ? "ring" : "home");
+    go(expanded() ? mobile.start(id) : id === 7 ? "ring" : "home");
   }
   function go(to, notice = "") {
     clearInterval(timer);
     dragging = null;
     stage = to;
+    screen.dataset.lesson = id;
     if (stage === "ring") {
       muted = speaker = false;
       seconds = 0;
@@ -78,14 +81,15 @@
     guide();
     screen.dataset.stage = stage;
     const body = stage === "success" ? success() :
-      stage === "home" ? launcher() : id === 7 ? callScreen() : id === 8 ? messages() : alarm();
+      expanded() ? mobile.render(stage) : stage === "home" ? launcher() : id === 7 ? callScreen() : id === 8 ? messages() : alarm();
     screen.innerHTML = '<div class="sim-status">09:41 <span></span>' + icon("wifi") + icon("battery") + '</div>' +
       '<div class="sim-body">' + body + '</div>' + (id !== 7 && stage !== "success" ? home : '<div class="gesture"></div>');
+    if (expanded() && stage !== "success") mobile.afterRender();
     if (stage === "ring") bindSwipe();
-    if (stage === "speaker" || stage === "end") {
+    if (id === 7 && (stage === "speaker" || stage === "end")) {
       timer = setInterval(() => { get("elapsed").textContent = elapsed(++seconds); }, 1000);
     }
-    if (stage === "contacts") {
+    if (!expanded() && stage === "contacts") {
       get("contact-search").value = filter;
       get("contact-search").oninput = event => {
         filter = event.target.value;
@@ -93,7 +97,7 @@
       };
       filterContacts();
     }
-    if (stage === "type" || stage === "send") {
+    if (!expanded() && (stage === "type" || stage === "send")) {
       bindInput();
       get("sms-text").focus({preventScroll:true});
     }
@@ -109,7 +113,7 @@
   function success() {
     recordCompletion();
     return '<div class="sim-success"><div class="sim-check">✓</div><strong>' +
-      (id === 5 ? "07:00 · Bekapcsolva" : id === 7 ? "Hívás vége" : "Éva") +
+      (expanded() ? current.title : id === 5 ? "07:00 · Bekapcsolva" : id === 7 ? "Hívás vége" : "Éva") +
       '</strong>' + (id === 8 ? '<div class="outgoing">Szia!</div>Elküldve' : "") +
       control("solo","Önálló gyakorlás","Önálló gyakorlás") +
       control("exit","Vissza a leckékhez","Vissza a leckékhez","plain") + '</div>';
@@ -286,6 +290,7 @@
       typeKey(action,target);
       return;
     }
+    if (expanded() && stage !== "success") return mobile.handle(action,target);
     if (["home","back"].includes(action)) {
       if (action === "back" && stage === "contacts") go("inbox");
       else if (action === "back" && ["type","send"].includes(stage)) go("contacts");
@@ -377,7 +382,7 @@
     clearInterval(timer);
     screen.replaceChildren();
     draft = filter = "";
-    practice.classList.remove("simulating");
+    mobile.clear();
     panel.hidden = true;
   });
   window.phoneTrainer = {start};

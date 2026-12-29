@@ -1,0 +1,154 @@
+/* Local Android-style practice surfaces */
+.solo-choice{display:flex;align-items:center;gap:.8rem;min-height:3rem;margin-top:1rem;font-weight:bold}
+.solo-choice input{width:1.55rem;height:1.55rem;accent-color:var(--green)}
+#phone-display .mobile-sim{gap:.55rem;overflow-wrap:anywhere;line-height:1.36;min-width:0}
+#phone-display .mobile-sim :is(h3,h4,p,small){margin:.3rem 0;color:inherit;font-family:Arial,sans-serif;letter-spacing:normal}
+#phone-display .mobile-sim h3{font-size:1.65rem;line-height:1.25;margin:.75rem 0}
+#phone-display .mobile-sim h4{font-size:1rem;color:#35538b}
+#phone-display .mobile-sim small{display:block;color:#465469;font-size:.88rem}
+#phone-display .mobile-sim button{white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;line-height:1.22}
+#phone-display .mobile-sim .primary,#phone-display .mobile-sim .fab,#phone-display .mobile-sim .hang{background:#164fba;color:white;min-height:49px;padding:.85rem 1rem;font-weight:600}
+#phone-display .mobile-sim .fab{align-self:flex-end;margin-top:auto;border-radius:1.2rem}
+#phone-display .mobile-sim .hang{background:#c52637;margin:1.2rem auto;width:4.7rem}
+#phone-display .mobile-sim .sim-row,#phone-display .mobile-sim .person{justify-content:flex-start;gap:.85rem;padding:.75rem .45rem;border-radius:.9rem;min-height:57px;text-align:left;width:100%}
+#phone-display .mobile-sim .sim-row svg{color:#264c8d}
+#phone-display .mobile-sim .sim-row:nth-of-type(even) svg{color:#1e6955}
+.sim-heading,.toggle-line,.call-options,.stepper,.sim-tabs,.camera-buttons,.modes,.web-bar,.composer,.quick-reply,.shortcuts{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+.sim-heading strong{font-size:1.23rem;line-height:1.25;flex:1}
+.sim-heading button:last-child:not(:first-child){color:#194a93!important}
+.sim-tile,.sim-sheet,.sim-popup,.web-page{background:#e5edfc;padding:1rem;border-radius:1.3rem;display:grid;gap:.65rem;align-items:center}
+.sim-sheet,.sim-popup{background:white;box-shadow:0 4px 20px #12203a26;border:1px solid #d3dae9;margin:auto 0}
+.sim-sheet>strong{font-size:1.25rem}
+.sim-popup{padding:.35rem;margin:0 0 auto auto;gap:0;max-width:100%}
+#phone-display .sim-sheet button:not(.primary),#phone-display .mobile-sim .flat{color:#154698;font-weight:bold}
+.sim-field,.sim-form,.slider-label,.pin-area,.lock-face,.profile-icon{display:grid;gap:.55rem}
+.sim-field{font-size:.92rem;font-weight:600;text-align:left}
+#phone-display .mobile-sim :is(input:not([type=range],[type=checkbox]),.sim-search){background:#fff;border:1.5px solid #627491;border-radius:.85rem;min-height:46px;min-width:0;padding:.6rem;font:normal 1rem Arial}
+#phone-display .mobile-sim input:focus-visible{outline:3px solid #884600;outline-offset:1px}
+#phone-display .mobile-sim input[type=range]{width:100%;min-height:48px;accent-color:#1b58b8;touch-action:pan-y}
+.slider-label output,.stepper output{font-size:1.4rem}
+.sim-scale,.toggle-line{display:flex;align-items:center;justify-content:space-between}
+.sim-scale{position:relative;padding-inline:5px}
+.sim-scale svg{position:absolute;bottom:5.4rem;right:0}
+.slider-label{position:relative}
+.brightness-demo,.lock-face,.power-off{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;border-radius:1.35rem;background:linear-gradient(145deg,#425288,#185453);color:white;gap:.75rem}
+.lock-face,.power-off{position:absolute;inset:0;touch-action:none}
+.lock-face strong,.brightness-demo strong{font-size:3.3rem}
+#phone-display .lock-face button{background:white;color:#193452;margin-top:6rem;width:4rem;height:4rem}
+#phone-display[data-stage=sleep]{background:#14161f;color:#14161f}
+.power-off{background:#14161f}
+#phone-display .side-key{position:absolute;right:0;top:21%;min-height:6.25rem;min-width:2.4rem;border-radius:1rem 0 0 1rem;border:2px solid #aebccd;background:linear-gradient(90deg,#303641,#aebccd)}
+.pin-area{margin:auto;justify-items:center}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+#phone-display .pin-grid button{background:#dce7fe;font-size:1.5rem;width:3.6rem;height:3.6rem}
+.pin-area output{letter-spacing:.3rem;font-size:1.6rem}
+#phone-display .toggle-line [role=switch]{background:#626b7e;width:3.65rem;min-height:2rem;padding:.3rem;justify-content:start}
+#phone-display .toggle-line [role=switch] span{width:1.5rem;height:1.5rem;border-radius:50%;background:white}
+#phone-display .toggle-line [aria-checked=true]{background:#155bc0;justify-content:end}
+.sim-tabs{margin-top:auto;background:#e1ebff;border-radius:1rem}
+#phone-display .sim-tabs button,.shortcuts button,.call-options button{flex-direction:column;flex:1;font-size:.83rem;padding:.55rem .2rem;min-width:0}
+#phone-display .person .avatar,.profile-icon{background:#cbe7ff;border-radius:50%;width:3rem;height:3rem;display:grid;place-items:center}
+.profile-icon{width:6rem;height:6rem;border-radius:1.5rem;margin:.5rem auto}
+.bubble{background:#dbe7fd;color:#142847;max-width:94%;padding:1rem;border-radius:1.25rem 1.25rem 1.25rem .25rem}
+.quick-reply{margin-top:auto;flex-wrap:wrap}
+#phone-display .quick-reply button{border:1px solid #758bb4;color:#154098}
+.composer{padding:.45rem;background:#e2ebfc;border-radius:2rem}
+#phone-display .composer input{flex:1;min-width:0}
+#phone-display .composer button{background:#1353b4;color:white}
+#phone-display:is([data-stage=talking],[data-stage=fraud],[data-stage=video],[data-stage=videoMute],[data-stage=videoEnd]){background:#1b3148;color:white}
+.call-options{margin-top:auto}
+#phone-display .call-options button{color:white;background:#ffffff20;border-radius:1.1rem;min-height:4.5rem}
+#phone-display .call-options [aria-pressed=false]{background:#822735}
+.video-pane{position:relative;display:grid;text-align:center;place-items:center;flex:1;min-height:14rem;background:#324969;border-radius:1rem}
+.self-view{position:absolute;bottom:.4rem;right:.4rem;background:#192a42;padding:.5rem;border-radius:.75rem}
+#phone-display .mobile-sim .object{width:100%;height:auto;max-width:12rem;margin:auto}
+#phone-display .self-view .object{width:4rem}
+#phone-display .fake-link{color:#174a9e;text-decoration:underline}
+.report-option{display:flex;align-items:center;gap:.6rem}
+.report-option input{width:1.4rem;height:1.4rem}
+.viewfinder{display:flex;flex-direction:column;flex:1;gap:.5rem;background:#14171c;color:white;border-radius:1.25rem;padding:.5rem;text-align:center}
+.camera-top{padding:.7rem}
+#phone-display .viewfinder .shutter{border:4px solid white;width:4.2rem;height:4.2rem;padding:4px}
+.shutter span{background:white;width:100%;height:100%;border-radius:100%}
+.modes{justify-content:center}
+#phone-display [data-stage=viewfinder] [data-action=video-mode],#phone-display:is([data-stage=shutter],[data-stage=captured]) [data-action=photo-mode]{background:#ffdf8a;color:#202633}
+.photo-grid,.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+#phone-display .snapshot,.big-photo{background:linear-gradient(135deg,#d4f1f8,#b1d1ea);aspect-ratio:1;border-radius:.5rem;display:grid;place-items:center}
+#phone-display .snapshot:nth-child(2n),.big-photo.apple{background:linear-gradient(45deg,#ffdfba,#fff2dd)}
+#phone-display .snapshot:nth-child(3n),.big-photo.plant{background:linear-gradient(145deg,#d3efd5,#8dc4ab)}
+.big-photo{margin:auto 0;width:100%;max-height:42dvh}
+#phone-display .camera-buttons .snapshot{width:3.2rem;padding:.1rem}
+#phone-display .sim-sheet .snapshot,#phone-display .mobile-sim>.snapshot{width:6rem}
+#phone-display .mobile-sim .snapshot svg{width:100%;height:auto}
+#phone-display .products button{font-size:.9rem;padding:.35rem;display:flex;flex-direction:column}
+.web-bar .sim-form{display:flex;flex:1;min-width:0;gap:.15rem;align-items:center}
+.web-bar .sim-field{min-width:0;font-size:0;gap:0}
+#phone-display .web-bar .sim-form button{font-size:0;padding:.3rem;gap:0;min-width:44px}
+.web-page{background:white;overflow-wrap:anywhere;gap:1rem;min-height:13rem}
+.web-page strong{font-size:1.45rem}
+.fake-url{display:flex;align-items:center;gap:.55rem;background:#dde6f6;border-radius:2rem;padding:.65rem}
+.stepper{gap:.5rem;justify-content:center}
+#phone-display .stepper button{background:#cfdefa}
+.stepper output{min-width:3rem;text-align:center}
+#phone-display .mobile-sim .day-strip,#phone-display .mobile-sim .slot-grid,.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;text-align:center}
+.month-grid span{padding:.55rem 0}
+.month-grid span:nth-child(19){background:#1955b3;color:white;border-radius:2rem}
+#phone-display .month-grid+button{background:#b4d7ff;margin:auto .6rem .5rem auto;min-height:4rem;width:4rem;border-radius:1rem}
+#phone-display .mobile-sim .day-strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+#phone-display .mobile-sim .slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#phone-display .mobile-sim :is(.day-strip,.slot-grid) button{padding:.25rem;min-width:0;border:1px solid #526986;border-radius:.9rem}
+#phone-display .mobile-sim :is(.day-strip,.slot-grid) button:focus-visible{outline:3px solid #9a4300}
+#phone-display .mobile-sim [data-action=edit]{margin-left:auto}
+#phone-display .mobile-sim button[hidden]{display:none}
+#phone-display .mobile-sim .app span{background:#d1e6ff;color:#1b4e9e}
+#phone-display .mobile-sim .app:nth-child(3n) span{background:#ffe5c7;color:#854117}
+#phone-display .mobile-sim .app:nth-child(3n+2) span{background:#efe2ff;color:#593790}
+#phone-display .mobile-sim .app[data-action=open-phone] span{background:#13704d;color:white}
+#phone-display .mobile-sim .app[data-action=open-chat] span{background:#1258bf;color:white}
+@media(max-width:450px){
+  #phone-display .mobile-sim .apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem 0}
+  #phone-display .mobile-sim .app{font-size:.8rem}
+  #phone-display .mobile-sim .app span{width:2.7rem}
+  #phone-display .mobile-sim .wall-time{font-size:2.6rem}
+  #phone-display .mobile-sim .launcher{padding-top:.25rem}
+  #phone-display .mobile-sim .app svg{width:1.5rem}
+  .sim-heading strong{font-size:1.05rem}
+  #phone-display .mobile-sim .sim-row{font-size:1rem}
+}
+#phone-display .mobile-sim .zoom-text{display:block;line-height:1.28}
+#phone-display .mobile-sim .sim-field input{width:100%;margin:0}
+#phone-display .mobile-sim .sim-row span{min-width:0;overflow-wrap:anywhere}
+#phone-display .mobile-sim .app{max-width:100%;letter-spacing:normal}
+#phone-display .mobile-sim .sim-search{width:100%}
+#phone-display .mobile-sim .stepper{align-self:center}
+#phone-display .mobile-sim .shutter span{display:block}
+#phone-display .mobile-sim .sim-sheet .sim-field{min-width:0}
+#phone-display .mobile-sim .sim-heading strong{min-width:0}
+#phone-display .mobile-sim .sim-form button:focus-visible{outline-color:#a74200}
+#phone-display .mobile-sim .zoom-text{display:block;line-height:1.28}
+#phone-display .mobile-sim .sim-field input{width:100%;margin:0}
+#phone-display .mobile-sim .sim-row span{min-width:0;overflow-wrap:anywhere}
+#phone-display .mobile-sim .app{max-width:100%;letter-spacing:normal}
+#phone-display .mobile-sim .app span{max-width:100%}
+#phone-display .mobile-sim .sim-search{width:100%}
+#phone-display .mobile-sim .stepper{align-self:center}
+#phone-display .mobile-sim .person[hidden]{display:none}
+#phone-display .mobile-sim .sim-form button{margin-top:.2rem}
+#phone-display .mobile-sim .shutter span{display:block}
+#phone-display .mobile-sim .modes [aria-pressed=true]{color:#102450;background:#ffe191}
+#phone-display .mobile-sim .modes [aria-pressed=false]{color:white}
+#phone-display .mobile-sim button:focus-visible{outline:3px solid #aa5700;outline-offset:-3px;box-shadow:inset 0 0 0 5px white}
+#phone-display .mobile-sim .sim-sheet{max-width:100%}
+#phone-display .mobile-sim .sim-heading button{flex-shrink:0}
+#phone-display .mobile-sim .call-options button{min-width:0}
+#phone-display .mobile-sim .wall-time{font-variant-numeric:tabular-nums}
+#phone-display .mobile-sim .sim-field{min-width:0}
+#phone-display .mobile-sim .web-bar .sim-form button{box-shadow:none}
+#phone-display .mobile-sim .sim-sheet .sim-field input{max-width:100%}
+#phone-display .mobile-sim .lock-face{user-select:none;touch-action:none}
+#phone-display .mobile-sim .font-sample{overflow-wrap:anywhere}
+#phone-display .mobile-sim .sim-search{min-width:0}
+#phone-display .mobile-sim .sim-sheet strong{font-size:1.1rem}
+#phone-display .mobile-sim .stepper button{min-width:48px}
+#phone-display .mobile-sim .photo-grid .snapshot{min-width:0}
+#phone-display .mobile-sim button[hidden]{display:none}
