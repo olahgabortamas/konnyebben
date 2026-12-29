@@ -26,7 +26,8 @@ if (cardOutput) {
   const speechControls = document.querySelector("#speak").parentElement;
   const speechInfo = document.querySelector("#speech-info");
   const home = speechControls.parentElement;
-  const customForm = document.querySelector("#custom");
+
+
   focusStart.disabled = true;
   function syncMessage() {
     focusStart.disabled = document.querySelector("#clear").disabled;
@@ -42,9 +43,10 @@ if (cardOutput) {
   };
   focusDialog.addEventListener("close", () => {
     document.querySelector("#stop").click();
-    home.insertBefore(speechControls, customForm);
-    home.insertBefore(speechInfo, customForm);
+    home.append(speechControls);
+    home.append(speechInfo);
     if (focusStart.disabled) document.querySelector("[data-message]").focus();
+    else focusStart.focus();
   });
 } else if (focusStart) {
   const done = document.querySelector("#done");
@@ -77,4 +79,3 @@ if (cardOutput) {
     showNext();
   };
 }
-
