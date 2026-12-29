@@ -1,4 +1,5 @@
-const storageKey = "konnyebben.shopping.v1";
+const restartDay = document.querySelector("#restart-day");
+const storageKey = restartDay ? "konnyebben.routine.v1" : "konnyebben.shopping.v1";
 const shoppingItems = document.querySelector("#shopping-items");
 const nameField = document.querySelector("#item-name");
 const listStatus = document.querySelector("#list-status");
@@ -21,6 +22,13 @@ try {
 function updateSummary() {
   const checked = items.filter(item => item.done).length;
   listStatus.textContent = items.length ? "Megvan: " + checked + " / " + items.length : "A listád még üres.";
+  if (restartDay) {
+    const next = items.find(item => !item.done);
+    document.querySelector("#next-task").textContent = next
+      ? "Következő teendő: " + next.name
+      : items.length ? "Minden teendővel elkészültél!" : "";
+    restartDay.disabled = checked === 0;
+  }
   printButton.disabled = items.length === 0;
 }
 
@@ -80,3 +88,14 @@ document.querySelector("#add-item").onsubmit = event => {
 printButton.onclick = () => window.print();
 items.forEach(appendRow);
 updateSummary();
+
+
+if (restartDay) {
+  restartDay.onclick = () => {
+    if (!window.confirm("Eltávolítod az összes pipát? A feladatok megmaradnak.")) return;
+    items.forEach(item => { item.done = false; });
+    shoppingItems.querySelectorAll("input").forEach(box => { box.checked = false; });
+    saveList();
+    shoppingItems.querySelector("input").focus();
+  };
+}

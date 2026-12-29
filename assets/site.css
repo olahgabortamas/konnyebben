@@ -32,3 +32,6 @@ small{font-size:.68rem;letter-spacing:.13em;font-weight:bold;color:#496452}h2{fo
 #custom{border-top:1px solid var(--line);padding-top:1rem}
 #phrase{display:block;width:100%;margin:.6rem 0;font:inherit;border:1px solid var(--green);padding:.7rem;border-radius:.5rem}
 #message{white-space:pre-wrap}
+#next-task{font-size:1.35rem;font-weight:bold;overflow-wrap:anywhere}
+.cards a[href="napirend.html"] i{background:#ffedbf}
+@media(min-width:950px){#eszkozok .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
