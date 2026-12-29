@@ -51,9 +51,41 @@ const guides = [
     "Nézd meg, mennyi ideig tart az út.",
     "Írd fel, mikor kell elindulnod.",
     "Állíts be emlékeztetőt a telefonodon.",
-    "Készítsd össze, amit magaddal szeretnél vinni."]
+    "Készítsd össze, amit magaddal szeretnél vinni."],
+  ["Az asztal megterítése",
+    "Tegyél egy tányért mindenki elé.",
+    "Tegyél egy villát a tányér bal oldalára.",
+    "Tegyél egy kanalat a tányér jobb oldalára.",
+    "Tegyél egy poharat minden tányér fölé.",
+    "Tegyél egy szalvétát minden villa mellé."],
+  ["A telefon feltöltése",
+    "Nézd meg a telefon töltöttségét.",
+    "Keresd meg a telefonodhoz tartozó töltőkábelt.",
+    "Csatlakoztasd a kábelt a töltőhöz.",
+    "Csatlakoztasd a kábel másik végét a telefonhoz.",
+    "Nézd meg, megjelent-e a töltés jele a képernyőn."],
+  ["Ruhák összehajtása",
+    "Tegyél egy tiszta pólót az asztalra.",
+    "Simítsd ki a pólót.",
+    "Hajtsd be a bal oldalát középre.",
+    "Hajtsd be a jobb oldalát középre.",
+    "Hajtsd fel a póló alját a nyakához.",
+    "Tedd a pólót a szekrénybe."],
+  ["Az ágy bevetése",
+    "Tedd félre a párnát.",
+    "Simítsd ki a lepedőt.",
+    "Terítsd szét a takarót az ágyon.",
+    "Igazítsd meg a takaró széleit.",
+    "Tedd vissza a párnát az ágy fejéhez."],
+  ["Táska összekészítése másnapra",
+    "Nézd meg, milyen programod lesz holnap.",
+    "Írj listát arról, mit szeretnél magaddal vinni.",
+    "Nyisd ki a táskádat.",
+    "Tedd bele a listán szereplő dolgokat.",
+    "Ellenőrizd a lista alapján, hogy minden megvan-e.",
+    "Zárd be a táskát.",
+    "Tedd a táskát az ajtó mellé."]
 ];
-
 const guideDialog = document.querySelector("#focus-reader");
 const instruction = document.querySelector("#focus-text");
 const previousStep = document.querySelector("#prev-step");
@@ -82,7 +114,8 @@ listen.onclick = async () => {
     stopReading();
     return;
   }
-  const clip = new Audio("../assets/hu-audio/" + (guideNumber + 1) + "-" + (position + 1) + ".wav");
+  const name = position === instructions.length ? "kesz" : (guideNumber + 1) + "-" + (position + 1);
+  const clip = new Audio("../assets/hu-audio/" + name + ".wav");
   player = clip;
   audioNote.textContent = "";
   listen.textContent = "■ Leállítás";
@@ -104,9 +137,8 @@ listen.onclick = async () => {
 function presentStep() {
   const finished = position === instructions.length;
   stopReading();
-  listen.hidden = finished;
-  picture.hidden = finished;
-  if (!finished) drawStep(guideNumber, position);
+  if (finished) drawCompletion();
+  else drawStep(guideNumber, position);
   progress.max = instructions.length;
   progress.value = position;
   document.querySelector("#focus-status").textContent = finished
@@ -157,3 +189,4 @@ guideDialog.onkeydown = event => {
 if (location.hash === "#bolt") {
   document.querySelector("#bolt").click();
 }
+

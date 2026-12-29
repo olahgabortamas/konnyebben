@@ -5,7 +5,12 @@ const scenes = [
   ["map", "clock", "bag", "wallet bag", "phone bag", "key bag", "shoe", "coat", "door key"],
   ["list", "basket", "list apple", "apple basket", "list check", "register", "apple belt", "wallet register", "apple bag", "wallet phone"],
   ["laundry", "white dark", "pocket coins", "white", "dark", "shirt pink"],
-  ["calendar", "calendar pen", "map pen", "map clock", "clock pen", "phone bell", "list bag"]
+  ["calendar", "calendar pen", "map pen", "map clock", "clock pen", "phone bell", "list bag"],
+  ["plate", "fork plate", "plate spoon", "glass plate", "napkin fork"],
+  ["phone", "cable", "cable plug", "cable phone", "charging"],
+  ["shirt", "hands shirt", "foldLeft", "foldRight", "foldUp", "folded wardrobe"],
+  ["pillow", "hands bed", "blanket", "hands blanket", "madeBed"],
+  ["calendar", "list pen", "bag", "list bag", "list check", "bag check", "bag door"]
 ];
 
 const pictures = {
@@ -63,3 +68,33 @@ function drawStep(guide, step) {
   document.querySelector("#step-picture").innerHTML = scene.join("");
 }
 
+pictures.fork = '<path fill="#d2dfef" d="M-12-34V-9L-4-1V32H4V-1L12-9V-34M0-34V-12M-12-12H12"/>';
+pictures.spoon = '<ellipse cy="-16" rx="14" ry="19" fill="#d2dfef"/><path stroke-width="8" d="M0 4V32"/>';
+pictures.napkin = '<path fill="#ffb797" d="M-27 28L0-32 27 28Z"/><path d="M0-31L10 28"/>';
+pictures.cable = '<path d="M-21-19V8C-21 39 21 39 21 8V-19" stroke-width="6"/><path fill="white" d="M-30-10V-27H-12V-10ZM13-10V-26H29V-10Z"/><path d="M-25-28V-35M-17-28V-35M18-27V-33H24V-27"/>';
+pictures.plug = '<rect x="-24" y="-17" width="48" height="46" rx="8" fill="white"/><path d="M-11-18V-33M11-18V-33M-9 5H9V12H-9Z"/>';
+pictures.charging = pictures.phone + '<path fill="#ffdc51" d="M4-21L-12 0H-2L-5 15 13-7H4Z"/>';
+pictures.foldLeft = garment("#91daca") + '<path d="M-37 8H-4L-12 0M-4 8L-12 16" stroke-width="5"/>';
+pictures.foldRight = '<g transform="scale(-1 1)">'+pictures.foldLeft+'</g>';
+pictures.folded = '<rect x="-23" y="-17" width="46" height="34" rx="5" fill="#91daca"/><path d="M-10-17Q0-3 10-17"/>';
+pictures.foldUp = pictures.folded + '<path d="M0 33V-4L-9 5M0-4L9 5" stroke-width="5"/>';
+pictures.wardrobe = '<rect x="-28" y="-35" width="56" height="70" rx="3" fill="#efb57e"/><path d="M0-35V35M-9-3V6M9-3V6"/>';
+pictures.pillow = '<path fill="white" d="M-34-21Q0-15 34-21Q28 0 34 21Q0 15-34 21Q-28 0-34-21Z"/>';
+pictures.bed = '<rect x="-26" y="-35" width="52" height="70" rx="6" fill="white"/>';
+pictures.blanket = pictures.bed + '<path fill="#a2c6fa" d="M-26-12H26V33H-26Z"/><path d="M-26-3H26"/>';
+pictures.madeBed = pictures.blanket + '<rect x="-17" y="-30" width="34" height="14" rx="4" fill="#ffe195"/>';
+
+function drawCompletion() {
+  // Keep the same silhouette and check mark across every routine.
+  document.querySelector("#step-picture").innerHTML = `
+    <g transform="translate(150 60)">
+      <path fill="#ffca59" d="M-31 22L-43 54-22 49-11 57 0 30 12 57 23 49 43 54 30 22Z"/>
+      <circle r="43" cy="-8" fill="#196447"/>
+      <circle r="36" cy="-8" stroke="#a8e8c1" stroke-width="2"/>
+      <path d="M-21-8L-6 7 22-22" stroke="white" stroke-width="10"/>
+      <g fill="#ffca59" stroke-width="2.5">
+        <path d="M-70-33L-65-21-53-16-65-11-70 1-75-11-87-16-75-21Z"/>
+        <path d="M70-33L75-21 87-16 75-11 70 1 65-11 53-16 65-21Z"/>
+      </g>
+    </g>`;
+}
