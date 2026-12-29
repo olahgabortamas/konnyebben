@@ -61,9 +61,52 @@ const nextStep = document.querySelector("#next-step");
 const progress = document.querySelector("#progress");
 let instructions = [];
 let position = 0;
+let guideNumber = 0;
+const listen = document.querySelector("#listen");
+const audioNote = document.querySelector("#audio-note");
+const picture = document.querySelector("#step-picture");
+let player;
+
+function stopReading() {
+  if (player) player.pause();
+  player = null;
+  listen.textContent = "▶ Felolvasás";
+  audioNote.textContent = "";
+}
+
+guideDialog.addEventListener("close", () => {
+  if (!guideDialog.open) stopReading();
+});
+listen.onclick = async () => {
+  if (player) {
+    stopReading();
+    return;
+  }
+  const clip = new Audio("../assets/hu-audio/" + (guideNumber + 1) + "-" + (position + 1) + ".wav");
+  player = clip;
+  audioNote.textContent = "";
+  listen.textContent = "■ Leállítás";
+  clip.onended = () => {
+    if (player === clip) stopReading();
+  };
+  clip.onerror = () => {
+    if (player !== clip) return;
+    stopReading();
+    audioNote.textContent = "A felolvasás nem indult el. Próbáld újra.";
+  };
+  try {
+    await clip.play();
+  } catch {
+    clip.onerror();
+  }
+};
 
 function presentStep() {
   const finished = position === instructions.length;
+  stopReading();
+  listen.hidden = finished;
+  picture.hidden = finished;
+  if (!finished) drawStep(guideNumber, position);
   progress.max = instructions.length;
   progress.value = position;
   document.querySelector("#focus-status").textContent = finished
@@ -75,18 +118,20 @@ function presentStep() {
   if (previousStep.disabled && document.activeElement === previousStep) instruction.focus();
 }
 
-for (const [title, ...steps] of guides) {
+for (const [number, [title, ...steps]] of guides.entries()) {
   const isShopping = title === "Bevásárlás a boltban";
   const choice = document.createElement("button");
   choice.textContent = title;
   if (isShopping) choice.id = "bolt";
   choice.onclick = () => {
+    guideNumber = number;
     instructions = steps;
     position = 0;
     document.querySelector("#guide-title").textContent = title;
     presentStep();
     guideDialog.showModal();
     instruction.focus();
+    if (document.activeElement === instruction) guideDialog.scrollTop = 0;
   };
   document.querySelector("#guides").append(choice);
 }
