@@ -58,3 +58,17 @@ body:has(#focus-reader[open]){overflow:hidden}
 #done{flex:1;justify-content:center;font-size:1.4rem}
 #focus-start{min-height:56px;font-size:1.2rem}
 .reader-layout button:disabled{background:#e2e6df;color:#455549;opacity:1}
+.home{max-width:60rem;padding:clamp(1rem,6vh,4rem) 0;text-align:center}
+.home h1{font:700 clamp(1.7rem,4vw,2.7rem)/1.2 Arial,sans-serif;letter-spacing:-.03em;margin:1.5rem 0}
+.home nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.home nav a{display:flex;align-items:center;text-align:left;gap:1rem;padding:1.2rem;min-height:9rem;background:white;border:2px solid #799587;border-radius:1rem;font:bold clamp(1.35rem,2.6vw,2rem)/1.25 Arial,sans-serif;letter-spacing:-.025em;text-decoration:none;overflow-wrap:anywhere;white-space:normal}
+.home nav span{display:grid;place-items:center;flex:none;width:3.5rem;height:3.5rem;border-radius:1rem;background:#d7eadd;font-size:1.7rem}
+.home nav a:nth-child(2) span{background:#ffebbb}
+.home nav a:nth-child(3) span{background:#fae0ce}
+.home nav a:last-child span{background:#e8e2f6}
+.home nav a:is(:hover,:focus-visible){background:#eff7ee;border-color:#205c46;text-decoration:underline}
+@media(max-width:820px){
+  .home nav{grid-template-columns:1fr;gap:.8rem}
+  .home nav a{min-height:5.5rem;padding:.8rem;gap:.7rem}
+  .home nav span{width:2.7rem;height:2.7rem}
+}
