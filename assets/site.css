@@ -39,3 +39,16 @@ small{font-size:.68rem;letter-spacing:.13em;font-weight:bold;color:#496452}h2{fo
 #sample{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
 #mode[aria-pressed=true]{box-shadow:inset 0 0 0 3px #edcd82}
 #lines[hidden]{display:none}
+body:has(#focus-reader[open]){overflow:hidden}
+#focus-reader{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fffdf5;color:#182f27}
+#focus-reader::backdrop{background:#fffdf5}
+.reader-layout{width:min(100%,56rem);margin:auto;min-height:100dvh;padding:clamp(.65rem,2vw,2rem);display:flex;flex-direction:column;gap:.75rem}
+.reader-layout .controls{justify-content:space-between;gap:.5rem}
+.reader-layout button,#reader button,#demo{min-height:54px;font-size:1.13rem}
+.reader-layout button[hidden],#reading,#size{display:none}
+.reader-layout #sample{margin:auto 0;padding:.6rem 0;font-size:1.5rem;line-height:1.65;color:inherit;max-height:52dvh;overflow:auto}
+.reader-layout #position{text-align:center;margin:0;font-size:1.1rem}
+.reader-layout #lines button{flex:1;background:#205c46;color:white}
+.reader-layout button:disabled{opacity:.55}
+#reader label{font-size:1.2rem}
+@media(max-width:480px){.reader-layout button{padding:.65rem;font-size:1rem}.reader-layout .controls button{flex:1}}

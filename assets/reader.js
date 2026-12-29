@@ -1,30 +1,52 @@
+const readerDialog = document.querySelector("#focus-reader");
 const sourceField = document.querySelector("#source");
 const preview = document.querySelector("#sample");
 const example = preview.textContent;
 const modeButton = document.querySelector("#mode");
 const backButton = document.querySelector("#back");
 const forwardButton = document.querySelector("#forward");
-let fullText = example;
-let lines = [];
-let lineIndex = 0;
-let singleLine = false;
+const fullscreen = document.querySelector("#fullscreen");
+let fullText = "";
+let parts = [];
+let index = 0;
+let showAll = false;
 
 function renderReading() {
-  preview.textContent = singleLine ? lines[lineIndex] : fullText;
-  document.querySelector("#position").textContent = singleLine
-    ? (lineIndex + 1) + ". sor / " + lines.length
-    : "";
-  document.querySelector("#lines").hidden = !singleLine;
-  modeButton.setAttribute("aria-pressed", String(singleLine));
-  backButton.disabled = lineIndex === 0;
-  forwardButton.disabled = lineIndex >= lines.length - 1;
+  preview.textContent = showAll ? fullText : parts[index];
+  preview.scrollTop = 0;
+  document.querySelector("#position").textContent = showAll
+    ? "" : (index + 1) + ". rész / " + parts.length;
+  document.querySelector("#lines").hidden = showAll || parts.length < 2;
+  modeButton.hidden = parts.length < 2;
+  modeButton.textContent = showAll ? "Részletekben" : "Teljes szöveg";
+  backButton.disabled = index === 0;
+  forwardButton.disabled = index === parts.length - 1;
 }
 
-function loadReading(text) {
+function startReading(text) {
   fullText = text;
-  lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  lineIndex = 0;
+  parts = [];
+  const splitter = typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter("hu", {granularity: "sentence"}) : null;
+  for (const paragraph of text.split(/\r?\n/)) {
+    const sentences = splitter ? Array.from(splitter.segment(paragraph), s => s.segment) : [paragraph];
+    for (const sentence of sentences) {
+      let chunk = "";
+      for (const word of sentence.trim().split(/\s+/)) {
+        if (chunk && chunk.length + word.length > 100) {
+          parts.push(chunk);
+          chunk = "";
+        }
+        chunk = chunk ? chunk + " " + word : word;
+      }
+      if (chunk) parts.push(chunk);
+    }
+  }
+  index = 0;
+  showAll = false;
   renderReading();
+  readerDialog.showModal();
+  preview.focus();
 }
 
 document.querySelector("#reader").onsubmit = event => {
@@ -34,27 +56,47 @@ document.querySelector("#reader").onsubmit = event => {
     sourceField.reportValidity();
     return;
   }
-  loadReading(sourceField.value.trim());
-  document.querySelector("#reading").focus();
+  startReading(sourceField.value.trim());
 };
+document.querySelector("#demo").onclick = () => startReading(example);
 document.querySelector("#erase").onclick = () => {
   sourceField.value = "";
-  singleLine = false;
-  loadReading(example);
+  preview.textContent = "";
+  fullText = "";
+  parts = [];
   sourceField.focus();
 };
 modeButton.onclick = () => {
-  singleLine = !singleLine;
+  showAll = !showAll;
   renderReading();
 };
-backButton.onclick = () => {
-  lineIndex--;
+
+function movePart(delta) {
+  if (showAll || index + delta < 0 || index + delta >= parts.length) return;
+  index += delta;
   renderReading();
-  if (backButton.disabled) forwardButton.focus();
+  if (document.activeElement.disabled) preview.focus();
+}
+backButton.onclick = () => movePart(-1);
+forwardButton.onclick = () => movePart(1);
+readerDialog.onkeydown = event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowRight") movePart(1);
+  if (event.key === "ArrowLeft") movePart(-1);
 };
-forwardButton.onclick = () => {
-  lineIndex++;
-  renderReading();
-  if (forwardButton.disabled) backButton.focus();
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fullscreen.hidden = true;
+  }
 };
-loadReading(example);
+document.addEventListener("fullscreenchange", () => {
+  fullscreen.textContent = document.fullscreenElement ? "Kisebb ablak" : "Teljes képernyő";
+});
+document.querySelector("#leave").onclick = () => readerDialog.close();
+readerDialog.onclose = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+};
