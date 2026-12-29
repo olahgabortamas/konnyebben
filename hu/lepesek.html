@@ -4,16 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lépésről lépésre · Könnyebben</title>
-  <link rel="stylesheet" href="../assets/site.css?v=9">
+  <link rel="stylesheet" href="../assets/site.css?v=12">
   <script defer src="../assets/focus.js?v=8"></script>
-  <script defer src="../assets/pictures.js?v=10"></script>
-  <script defer src="../assets/guides.js?v=10"></script>
+  <script defer src="../assets/pictures.js?v=12"></script>
+  <script defer src="../assets/routines.js"></script>
+  <script defer src="../assets/guides.js?v=12"></script>
 <link rel="icon" href="../assets/smile.svg" type="image/svg+xml"></head>
 <body>
 <header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav><a href="./#eszkozok">← Eszköztár</a></nav></div></header>
 <main class="tool" id="tartalom">
   <h1>Lépésről lépésre</h1>
   <p>Mit szeretnél most csinálni?</p>
+  <div class="guide-filters">
+    <label>Témakör<select id="categories"></select></label>
+    <label>Keresés az összes feladat között<input id="search-guide" type="search" placeholder="Például: fogmosás"></label>
+    <button id="reset-search" hidden>Keresés törlése</button>
+  </div>
+  <p id="result-count" role="status"></p>
   <div id="guides"></div>
   <noscript>Az útmutatókhoz engedélyezd a JavaScriptet.</noscript>
   <dialog id="focus-reader" aria-labelledby="guide-title">

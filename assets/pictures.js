@@ -1,18 +1,3 @@
-// Shared pictograms are arranged left to right in the order of the action.
-const scenes = [
-  ["sun cloud", "sun shirt", "pants shirt sock", "briefs", "shirt", "pants", "sock", "shirt check"],
-  ["tap hands", "plate", "bread plate", "bread cheese", "sandwich", "cheese fridge", "jug glass"],
-  ["map", "clock", "bag", "wallet bag", "phone bag", "key bag", "shoe", "coat", "door key"],
-  ["list", "basket", "list apple", "apple basket", "list check", "register", "apple belt", "wallet register", "apple bag", "wallet phone"],
-  ["laundry", "white dark", "pocket coins", "white", "dark", "shirt pink"],
-  ["calendar", "calendar pen", "map pen", "map clock", "clock pen", "phone bell", "list bag"],
-  ["plate", "fork plate", "plate spoon", "glass plate", "napkin fork"],
-  ["phone", "cable", "cable plug", "cable phone", "charging"],
-  ["shirt", "hands shirt", "foldLeft", "foldRight", "foldUp", "folded wardrobe"],
-  ["pillow", "hands bed", "blanket", "hands blanket", "madeBed"],
-  ["calendar", "list pen", "bag", "list bag", "list check", "bag check", "bag door"]
-];
-
 const pictures = {
   sun: '<circle r="23" fill="#ffca42"/><path d="M0-38v6M0 32v6M-38 0h6M32 0h6M-27-27l5 5M22 22l5 5M27-27l-5 5M-22 22l-5 5"/>',
   cloud: '<path fill="white" d="M-25 16a13 13 0 0 1 0-26 20 20 0 0 1 39-2A15 15 0 1 1 23 16Z"/>',
@@ -58,13 +43,13 @@ pictures.pink = garment("#ff96bd");
 pictures.coat = garment("#ffb367") + '<path d="M0-20V30M-12-27L0-8 12-27"/>';
 pictures.sandwich = pictures.bread + '<rect x="-21" y="-16" width="42" height="37" fill="#ffd345"/>';
 
-function drawStep(guide, step) {
-  const keys = scenes[guide][step].split(" ");
+function drawStep(sceneName) {
+  const keys = sceneName.split(" ");
   const scene = keys.map((key, i) => {
     const x = 150 + (i - (keys.length - 1) / 2) * 100;
     return '<g transform="translate('+x+' 60)">'+pictures[key]+'</g>';
   });
-  if (["wallet bag", "phone bag", "key bag", "apple basket", "apple bag", "cheese fridge", "jug glass", "bread plate"].includes(scenes[guide][step])) scene.push('<path d="M138 60H162M154 52L162 60 154 68"/>');
+  if (["wallet bag", "phone bag", "key bag", "apple basket", "apple bag", "cheese fridge", "jug glass", "bread plate"].includes(sceneName)) scene.push('<path d="M138 60H162M154 52L162 60 154 68"/>');
   document.querySelector("#step-picture").innerHTML = scene.join("");
 }
 
@@ -98,3 +83,45 @@ function drawCompletion() {
       </g>
     </g>`;
 }
+
+// Reusable objects for the expanded daily routines.
+Object.assign(pictures, {
+  soap: '<rect x="-30" y="-8" width="60" height="33" rx="14" fill="#ffb5c8"/><circle cx="-18" cy="-19" r="8" fill="white"/><circle cx="7" cy="-26" r="6" fill="white"/>',
+  towel: '<rect x="-24" y="-34" width="48" height="68" rx="4" fill="#a2c6fa"/><path d="M-23 16H23M-23 23H23"/>',
+  brush: '<path d="M-27 31L20-17" stroke-width="9" stroke="#286454"/><path d="M8-7L-3-18 17-37 28-26Z" fill="white"/><path d="M4-24L14-14M11-31L21-21"/>',
+  paste: '<path d="M-17-33H17L11 21H-11Z" fill="white"/><path d="M-14-19L14-8 13 5-15-6Z" fill="#87dbc4"/><path d="M-8 21H8V33H-8Z" fill="#90beff"/>',
+  tooth: '<path fill="white" d="M0-24C-41-47-33-2-26 7Q-17 52-8 23Q0-8 8 23Q17 52 26 7C33-2 41-47 0-24Z"/>',
+  face: '<circle r="31" fill="#ffcf99"/><path d="M-12-5V-2M12-5V-2M-12 10Q0 23 12 10M-29-12Q-10-10 0-23Q13-13 30-12"/>',
+  comb: '<path fill="#ffc365" d="M-34-13H34V-2H-34Z"/><path d="M-31-2V15M-23-2V15M-15-2V15M-7-2V15M1-2V15M9-2V15M17-2V15M25-2V15M33-2V15"/>',
+  mirror: '<ellipse cy="-9" rx="23" ry="27" fill="#c6e9ff"/><path d="M0 19V34" stroke-width="9"/><path stroke="white" d="M-13-8L0-21M-8 0L6-14"/>',
+  hook: '<path d="M-8-22Q-8-38 4-33Q16-26 0-17V-9L-35 16H35L0-9" stroke-width="5"/>',
+  bin: '<path fill="#a0d4c2" d="M-24-19H24L19 32H-19Z"/><path d="M-30-20H30M-10-20V-30H10V-20M-9-9V21M9-9V21"/>',
+  glasses: '<circle cx="-19" cy="3" r="15" fill="#cdf0ff"/><circle cx="19" cy="3" r="15" fill="#cdf0ff"/><path d="M-4 0H4M-34 0L-28-19M34 0L28-19"/>',
+  cloth: '<path fill="#94dbbf" d="M-32 19L-14-23 31-19 18 26Z"/><path d="M-22 12L-11-14 21-11"/>',
+  chair: '<rect x="-29" y="-33" width="14" height="52" rx="4" fill="#a1cef8"/><rect x="-29" y="6" width="57" height="14" rx="3" fill="#ffd667"/><path d="M-23 20V35M21 20V35"/>',
+  bowl: '<path fill="#a9dbff" d="M-35-8H35Q32 26 0 26T-35-8Z"/>',
+  cereal: '<path fill="#ffca68" d="M-22-32H22V32H-22Z"/><circle r="12" fill="white"/><path d="M-22-18H22"/>',
+  milk: '<path fill="white" d="M-19-20L-12-33H13L19-20V32H-19Z"/><path fill="#a6ddff" d="M-19-9H19V18H-19Z"/><path d="M-19-20H19"/>',
+  yogurt: '<path fill="#fcbecf" d="M-22-14H22L15 25H-15Z"/><path d="M-29-15H29M-22-15L10-33" stroke-width="5"/><circle cy="4" r="8" fill="white"/>',
+  box: '<rect x="-34" y="-19" width="68" height="45" rx="4" fill="#ffd796"/><path d="M-34-5H34M-9-5V6H9V-5"/>',
+  bottle: '<path fill="#a6ddff" d="M-9-25H9V-16L18-6V29Q18 34 12 34H-12Q-18 34-18 29V-6L-9-16Z"/><path d="M-10-33H10V-25H-10Z" fill="#80dcb8"/><path d="M-17 3H17M-17 20H17"/>',
+  table: '<rect x="-35" y="-12" width="70" height="13" fill="#f5ba88"/><path d="M-27 1V30M27 1V30" stroke-width="6"/>',
+  broom: '<path d="M-6 7L20-34" stroke-width="6"/><path fill="#ffd674" d="M-12-5L4 5 0 35-36 14Z"/><path d="M-21 22L-12 11M-11 27L-5 15"/>',
+  pan: '<path fill="#9ad6f8" d="M-34 22L-21-9H21L34 22Z"/><path d="M0-9V-31M-29 15H29" stroke-width="5"/>',
+  dust: '<g fill="#c38c54"><circle cx="-13" cy="8" r="7"/><circle cx="3" cy="3" r="9"/><circle cx="18" cy="8" r="5"/><circle cx="-18" cy="-15" r="3"/></g>',
+  sponge: '<rect x="-32" y="-18" width="64" height="36" rx="7" fill="#ffd465"/><path d="M-31 6H31M-17-8H-16M3-3H4M17-10H18"/>',
+  rack: '<path d="M-36-16H36M-29-16L24 30M29-16L-24 30M-18-15V-24M0-15V-24M18-15V-24"/><path fill="#ffd888" d="M-21-15H6V10H-21Z"/>',
+  book: '<path fill="#fffefa" d="M0-18Q-16-30-36-23V24Q-16 17 0 28Q16 17 36 24V-23Q16-30 0-18Z"/><path d="M0-18V28"/>',
+  shelf: '<path fill="#ffd494" d="M-32-32H32V32H-32Z"/><path d="M-32 0H32M-21-21V0M-10-21V0M1-21L9 0M-6 12H23V31H-6Z"/>',
+  paper: '<path fill="white" d="M-23-32H9L23-18V32H-23Z"/><path d="M9-32V-18H23"/>',
+  send: '<path fill="#a8dafa" d="M-35-2L34-30 12 33-4 9Z"/><path d="M-4 9L34-30"/>',
+  camera: '<rect x="-34" y="-19" width="68" height="47" rx="6" fill="#b9c9ed"/><circle r="15" cy="4" fill="#fff"/><path d="M-15-20L-8-29H8L15-20M21-10H25"/>',
+  photo: '<rect x="-33" y="-26" width="66" height="52" rx="4" fill="#c7ecff"/><circle cx="16" cy="-13" r="6" fill="#ffdb64"/><path fill="#95dfab" d="M-32 15L-12-7 6 11 17 1 32 15V24H-32Z"/>',
+  sound: '<path fill="#a8dafa" d="M-33-9H-19L0-26V26L-19 9H-33Z"/><path d="M10-12Q23 0 10 12M20-22Q43 0 20 22"/>',
+  envelope: '<rect x="-34" y="-23" width="68" height="46" rx="4" fill="#ffdf92"/><path d="M-32-21L0 4 32-21"/>',
+  receipt: '<path fill="white" d="M-21-33H21V32L11 25 0 32-11 25-21 32Z"/><path d="M-12-20H12M-12-8H12M-12 6H12M0 15H12"/>',
+  bus: '<rect x="-29" y="-32" width="58" height="59" rx="10" fill="#ffd66b"/><rect x="-22" y="-23" width="44" height="27" rx="3" fill="#b6e6ff"/><path d="M-19 27V33M19 27V33M-19 15H-13M13 15H19" stroke-width="6"/>',
+  ticket: '<path fill="#ffcd73" d="M-34-20H34V-7Q20 0 34 7V20H-34V7Q-20 0-34-7Z"/><path d="M11-19V19M-17-6H0M-17 6H0"/>',
+  plant: '<path fill="#ffaf81" d="M-21 6H21L16 32H-16Z"/><path fill="#99dfb2" d="M0 6Q-39-5-26-27Q-1-26 0 6Q-5-28 29-31Q34-5 0 6Z"/>',
+  card: '<rect x="-34" y="-21" width="68" height="42" rx="6" fill="#ffcf63"/><path d="M-34-8H34M-22 8H-6" stroke-width="6"/>'
+});
