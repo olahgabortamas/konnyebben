@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digitális gyakorló · Könnyebben</title>
+  <link rel="stylesheet" href="../assets/site.css?v=12">
+  <script defer src="../assets/focus.js?v=8"></script>
+  <script defer src="../assets/pictures.js?v=12"></script>
+  <script defer src="../assets/lessons.js"></script>
+  <script defer src="../assets/practice.js"></script>
+<link rel="icon" href="../assets/smile.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/practice.css"></head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav><a href="./#eszkozok">← Eszköztár</a></nav></div></header>
+<main class="tool" id="tartalom">
+  <h1>Digitális gyakorló</h1>
+  <p>Itt nyugodtan próbálkozhatsz. A feladatok gyakorlásra valók. Nem indítanak valódi hívást, és nem küldenek üzenetet.</p>
+  <div class="guide-filters"><label>Témakör<select id="topic"></select></label></div>
+  <p role="status" id="summary"></p>
+  <div id="guides"></div>
+  <noscript>A gyakorláshoz engedélyezd a JavaScriptet.</noscript>  <dialog id="focus-reader" aria-labelledby="guide-title">
+    <div class="reader-layout">
+      <div class="controls"><button id="leave">← Vissza</button><button id="fullscreen">Teljes képernyő</button></div>
+      <h2 id="guide-title"></h2>
+      <progress id="progress" aria-label="Haladás"></progress>
+      <p id="focus-status" role="status"></p>
+      <svg id="step-picture" viewBox="0 0 300 120" aria-hidden="true" fill="none" stroke="#222450" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+      <p id="focus-text" tabindex="-1" aria-live="polite"></p>
+      <button id="listen">▶ Felolvasás</button>
+      <small id="audio-note" role="status"></small>
+      <div id="exercise"></div>
+      <p role="status" id="feedback"></p>
+      <div class="controls"><button id="previous">Előző</button><button id="again">Újrakezdés</button></div>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>

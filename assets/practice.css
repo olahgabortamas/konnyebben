@@ -1,0 +1,20 @@
+#focus-reader .reader-layout{gap:.65rem;max-width:52rem}
+#exercise{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:auto 0}
+#exercise button{flex:1 1 11rem;background:#fff2c9;color:var(--ink);border:2px solid currentColor;box-shadow:0 3px var(--ink);font-size:1.35rem;overflow-wrap:anywhere;min-height:4rem}
+#exercise button:hover{background:#d7f0e5;color:var(--ink)}
+#exercise svg{width:4rem;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#exercise form{display:grid;gap:.65rem;width:min(100%,32rem);text-align:center;font-weight:bold}
+#exercise input{display:block;width:100%;margin:.5rem auto 0;padding:.5rem;border:2px solid var(--ink);border-radius:.7rem;font:inherit;min-height:3rem;accent-color:var(--green)}
+#exercise input[type=checkbox]{width:3rem}
+#exercise .demo-sample{color:var(--ink);border-radius:.65rem;overflow-wrap:anywhere}
+#exercise output{font-size:1.4rem}
+#feedback{font-weight:bold;text-align:center;color:#832e19;margin:0}
+#feedback:empty{display:none}
+#focus-reader #step-picture{height:clamp(5rem,16dvh,10rem)}
+#focus-reader #focus-text{font-size:clamp(1.35rem,3.8vw,2.25rem)}
+#listen{align-self:center}
+@media(max-width:500px){
+  #exercise button{font-size:1.12rem;flex:1 1 7rem;flex-direction:column;gap:.4rem;padding:.65rem}
+  #exercise svg{width:3rem}
+  #focus-reader .reader-layout{gap:.45rem}
+}
