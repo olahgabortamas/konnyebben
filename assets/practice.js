@@ -5,6 +5,9 @@ const exercise = get("exercise");
 const feedback = get("feedback");
 const listenButton = get("listen");
 const attempted = new Set();
+// Earlier releases used the numeric ID for a text quiz. Keep those results
+// separate from completing the phone simulation.
+const completionKey = id => phoneTasks[id] ? "phone-v1-" + id : id;
 const storageKey = "konnyebben.practice.hu.v1";
 let current;
 let index = 0;
@@ -14,7 +17,7 @@ let saving = true;
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
   if (Array.isArray(saved)) {
-    for (const [id] of lessons) if (saved.includes(id)) attempted.add(id);
+    for (const [id] of lessons) if (saved.includes(completionKey(id))) attempted.add(id);
   }
 } catch {
   saving = false;
@@ -24,6 +27,7 @@ function stopAudio() {
   audioClip?.pause();
   audioClip = null;
   listenButton.textContent = "▶ Felolvasás";
+  get("phone-read").textContent = "▶ Felolvasás";
 }
 function read(name) {
   stopAudio();
@@ -31,6 +35,7 @@ function read(name) {
   audioClip = clip;
   get("audio-note").textContent = "";
   listenButton.textContent = "■ Leállítás";
+  get("phone-read").textContent = "■ Leállítás";
   clip.onended = () => {
     if (clip === audioClip) stopAudio();
   };
@@ -109,6 +114,17 @@ function inputTask(task) {
   exercise.append(form);
 }
 
+function recordCompletion() {
+  attempted.add(current.id);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...attempted].map(completionKey)));
+  } catch {
+    saving = false;
+  }
+  returnButton.textContent = "✓ " + current.title;
+  updateSummary();
+}
+
 function renderExercise() {
   stopAudio();
   exercise.replaceChildren();
@@ -122,14 +138,7 @@ function renderExercise() {
   if (done) {
     drawCompletion();
     get("focus-text").textContent = "Sikerült! Elvégezted a gyakorlást.";
-    attempted.add(current.id);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...attempted]));
-    } catch {
-      saving = false;
-    }
-    returnButton.textContent = "✓ " + current.title;
-    updateSummary();
+    recordCompletion();
     exercise.append(button("Vissza a leckékhez", () => practice.close()));
   } else {
     const [scene, prompt, target, ...other] = current.steps[index];
@@ -157,8 +166,12 @@ function renderExercise() {
   practice.scrollTop = 0;
 }
 
+function matchesTopic(id, topic) {
+  return topicPicker.value === "phone" ? Boolean(phoneTasks[id]) : topic === topicPicker.value;
+}
+
 function updateSummary() {
-  const completed = lessons.filter(([id,topic]) => topic === topicPicker.value && attempted.has(id));
+  const completed = lessons.filter(([id,topic]) => matchesTopic(id, topic) && attempted.has(id));
   get("summary").textContent = "Elvégzett leckék ebben a témában: " + completed.length + " / " + get("guides").childElementCount +
     (saving ? "" : ". A haladás mentése nem érhető el.");
 }
@@ -166,15 +179,19 @@ function updateSummary() {
 function listLessons() {
   get("guides").replaceChildren();
   for (const [id, topic, title, ...steps] of lessons) {
-    if (topic !== topicPicker.value) continue;
+    if (!matchesTopic(id, topic)) continue;
     const option = button((attempted.has(id) ? "✓ " : "") + title, () => {
       returnButton = option;
       current = {id, title, steps};
       index = 0;
       get("guide-title").textContent = title;
+      practice.classList.toggle("simulating", Boolean(phoneTasks[id]));
+      get("phone-panel").hidden = !phoneTasks[id];
       practice.showModal();
-      renderExercise();
+      if (phoneTasks[id]) window.phoneTrainer.start(id);
+      else renderExercise();
     });
+    if (phoneTasks[id]) option.dataset.phone = id;
     get("guides").append(option);
   }
   updateSummary();
@@ -188,5 +205,7 @@ get("again").onclick = () => {
   renderExercise();
 };
 for (const topic of new Set(lessons.map(row => row[1]))) topicPicker.add(new Option(topic, topic));
+topicPicker.add(new Option("Gyakorlótelefon", "phone"));
+topicPicker.value = "phone";
 topicPicker.onchange = listLessons;
 listLessons();
