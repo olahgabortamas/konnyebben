@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lépésről lépésre · Könnyebben</title>
+  <link rel="stylesheet" href="../assets/site.css?v=8">
+  <script defer src="../assets/focus.js?v=8"></script>
+  <script defer src="../assets/guides.js"></script>
+<link rel="icon" href="../assets/smile.svg" type="image/svg+xml"></head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav><a href="./#eszkozok">← Eszköztár</a></nav></div></header>
+<main class="tool" id="tartalom">
+  <h1>Lépésről lépésre</h1>
+  <p>Mit szeretnél most csinálni?</p>
+  <div id="guides"></div>
+  <noscript>Az útmutatókhoz engedélyezd a JavaScriptet.</noscript>
+  <dialog id="focus-reader" aria-labelledby="guide-title">
+    <div class="reader-layout">
+      <div class="controls"><button id="leave">← Vissza</button><button id="fullscreen">Teljes képernyő</button></div>
+      <h2 id="guide-title"></h2>
+      <progress id="progress" aria-label="Haladás"></progress>
+      <p id="focus-status" role="status"></p>
+      <p id="focus-text" tabindex="-1" aria-live="polite"></p>
+      <div class="controls"><button id="prev-step">Előző</button><button id="next-step">Következő</button></div>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>

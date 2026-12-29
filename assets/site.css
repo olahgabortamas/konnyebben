@@ -72,3 +72,65 @@ body:has(#focus-reader[open]){overflow:hidden}
   .home nav a{min-height:5.5rem;padding:.8rem;gap:.7rem}
   .home nav span{width:2.7rem;height:2.7rem}
 }
+
+/* Könnyebben: ink, warm paper and tactile colour tabs */
+:root{--ink:#222450;--green:#343684;--base:#fff9ed;--line:#c8c6dc}
+.brand{font-size:clamp(1.35rem,4vw,2rem);letter-spacing:-.065em}
+.brand i{width:1.55em;height:1.55em;border:0;border-radius:0;transform:none;background:url(smile.svg) center/contain no-repeat}
+.brand i:before{display:none}
+.brand span{color:#aa412f}
+.home{max-width:65rem;padding:clamp(1rem,4vh,3rem) 0}
+.home h1,.tool h1{font:800 clamp(2rem,4.6vw,3.55rem)/1.12 Arial,sans-serif;letter-spacing:-.055em;overflow-wrap:anywhere}
+.home nav,#guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.home nav a,#guides button{
+  display:flex;align-items:center;justify-content:flex-start;gap:1rem;
+  color:var(--ink);background:var(--tile,#ffe5a0);border:2px solid var(--ink);
+  box-shadow:0 5px var(--ink);border-radius:1.45rem;min-height:8rem;
+  font:700 clamp(1.25rem,2.4vw,1.8rem)/1.25 Arial,sans-serif;
+  padding:1.15rem;text-align:left;overflow-wrap:anywhere
+}
+.home nav a:first-child{grid-column:1/-1;background:var(--ink);color:white}
+.home nav a:after,#guides button:after{content:"→";margin-left:auto;font-size:1.6rem}
+.home nav a span{background:#fffaf0;color:var(--ink);border:2px solid currentColor;border-radius:50%;width:3.6rem;height:3.6rem;letter-spacing:-.04em}
+.home nav a:first-child span{background:#ffca59;font-size:1.1rem}
+.home nav a:nth-child(2),#guides button:nth-child(2){--tile:#ffcfb7}
+.home nav a:nth-child(3),#guides button:nth-child(3){--tile:#c5eddd}
+.home nav a:nth-child(4),#guides button:nth-child(4){--tile:#dcd6ff}
+.home nav a:nth-child(5),#guides button:nth-child(5){--tile:#ffdf89}
+.home nav a:is(:hover,:focus-visible),#guides button:hover{border-color:var(--ink);text-decoration:underline;box-shadow:0 7px var(--ink)}
+.bar{max-width:58rem;min-height:4.7rem}
+.bar nav a{font-weight:bold;font-size:1.1rem}
+.tool{padding:1.8rem 0 3rem;max-width:52rem;font-size:1.2rem}
+.tool p{color:#393955}
+.tool .panel{border:2px solid var(--ink);border-radius:1.45rem;box-shadow:0 5px var(--ink);margin:1.4rem 0}
+.tool h2{font:700 clamp(1.4rem,3vw,2rem)/1.2 Arial,sans-serif;letter-spacing:-.035em}
+.tool button,.tool .button{min-height:3.4rem;justify-content:center;border-radius:1rem;font-size:1.1rem;overflow-wrap:anywhere}
+.tool button:hover:enabled,.tool .button:hover{background:#222450;color:white}
+.tool :is(input,textarea):focus-visible{outline:4px solid #995500;outline-offset:3px}
+.tool :is(#item-name,#source,#phrase){border:2px solid #68688a;border-radius:.85rem;font-size:1.2rem;min-height:3.4rem}
+.tool :is(#focus-start,#done,#next-step,#forward,#add-item button,#reader button:first-child){background:#ffcf64;color:var(--ink);border:2px solid var(--ink)}
+.tool button:disabled{background:#e5e5ee!important;color:#595970!important;border-color:transparent!important}
+.tool #shopping-items label{flex:1;min-width:0;font-size:1.25rem}
+.tool #shopping-items input{width:1.8rem;height:1.8rem}
+.tool #message{background:#f1eeff;border-radius:1rem;padding:1rem;color:var(--ink);text-align:center}
+.tool [data-message]{background:#dcd6ff;color:var(--ink);flex:1 1 11rem;font-size:1.25rem}
+.tool [data-message]:first-child{background:#c5eddd}
+.tool [data-message]:nth-child(2){background:#ffcfb7}
+.tool #custom,.tool #reader{margin-top:1rem}
+.tool #focus-reader{color:var(--ink);background:#fffaf0}
+.tool #focus-text,.tool #sample{color:inherit}
+#guides button{min-height:6rem}
+#guide-title{text-align:center;margin:0}
+#progress{width:100%;height:1rem;accent-color:var(--green)}
+#next-step{flex:1}
+@media(max-width:850px){
+  .home nav,#guides{grid-template-columns:1fr;gap:.9rem}
+  .home nav a,#guides button{min-height:4.8rem;padding:.7rem;gap:.65rem;font-size:1.2rem}
+  .home nav a span{width:2.7rem;height:2.7rem}
+  .home nav a:first-child span{font-size:.87rem}
+  .home h1{margin:1rem 0}
+  .tool{padding-top:.75rem}
+  .tool .controls{gap:.65rem}
+  .tool .controls button{flex:1 1 auto}
+  .bar{flex-wrap:wrap;gap:.25rem}
+}

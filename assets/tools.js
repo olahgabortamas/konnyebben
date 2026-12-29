@@ -1,23 +1,3 @@
-const stepStatus = document.querySelector("#step-status");
-if (stepStatus) {
-  const steps = [...document.querySelectorAll("#steps li")];
-  const previous = document.querySelector("#previous");
-  const next = document.querySelector("#next");
-  let current = 0;
-  function showStep() {
-    stepStatus.textContent = current === steps.length
-      ? "Elkészült a bevásárlólistád!"
-      : `${current + 1}. lépés / ${steps.length} – ${steps[current].textContent}`;
-    previous.disabled = current === 0;
-    next.textContent = current === steps.length ? "Újrakezdés" :
-      current === steps.length - 1 ? "Befejezés" : "Következő lépés";
-  }
-  previous.onclick = () => { current--; showStep(); };
-  next.onclick = () => { current = (current + 1) % (steps.length + 1); showStep(); };
-  document.querySelector("#steps").hidden = true;
-  showStep();
-}
-
 const sample = document.querySelector("#sample");
 if (sample) {
   const sizes = [1, 1.25, 1.5, 2, 2.5, 3];
@@ -97,5 +77,3 @@ if (message) {
   display("");
 }
 document.querySelectorAll("[data-interactive]").forEach(element => { element.hidden = false; });
-
-

@@ -46,7 +46,7 @@ if (cardOutput) {
     home.insertBefore(speechInfo, customForm);
     if (focusStart.disabled) document.querySelector("[data-message]").focus();
   });
-} else {
+} else if (focusStart) {
   const done = document.querySelector("#done");
   const undo = document.querySelector("#undo");
   const history = [];
@@ -77,3 +77,4 @@ if (cardOutput) {
     showNext();
   };
 }
+
