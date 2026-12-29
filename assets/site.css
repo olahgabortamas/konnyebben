@@ -52,3 +52,9 @@ body:has(#focus-reader[open]){overflow:hidden}
 .reader-layout button:disabled{opacity:.55}
 #reader label{font-size:1.2rem}
 @media(max-width:480px){.reader-layout button{padding:.65rem;font-size:1rem}.reader-layout .controls button{flex:1}}
+#focus-text{margin:auto 0;text-align:center;font:600 clamp(2rem,6vw,4rem)/1.35 Arial,sans-serif;color:inherit;overflow-wrap:anywhere;white-space:pre-wrap}
+#focus-status{text-align:center;font-size:1.3rem;margin:0}
+#focus-status:empty{display:none}
+#done{flex:1;justify-content:center;font-size:1.4rem}
+#focus-start{min-height:56px;font-size:1.2rem}
+.reader-layout button:disabled{background:#e2e6df;color:#455549;opacity:1}

@@ -5,7 +5,7 @@ const example = preview.textContent;
 const modeButton = document.querySelector("#mode");
 const backButton = document.querySelector("#back");
 const forwardButton = document.querySelector("#forward");
-const fullscreen = document.querySelector("#fullscreen");
+
 let fullText = "";
 let parts = [];
 let index = 0;
@@ -83,20 +83,4 @@ readerDialog.onkeydown = event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === "ArrowRight") movePart(1);
   if (event.key === "ArrowLeft") movePart(-1);
-};
-fullscreen.hidden = !document.fullscreenEnabled;
-fullscreen.onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch {
-    fullscreen.hidden = true;
-  }
-};
-document.addEventListener("fullscreenchange", () => {
-  fullscreen.textContent = document.fullscreenElement ? "Kisebb ablak" : "Teljes képernyő";
-});
-document.querySelector("#leave").onclick = () => readerDialog.close();
-readerDialog.onclose = () => {
-  if (document.fullscreenElement) document.exitFullscreen();
 };

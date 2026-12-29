@@ -30,6 +30,7 @@ function updateSummary() {
     restartDay.disabled = checked === 0;
   }
   printButton.disabled = items.length === 0;
+  document.querySelector("#focus-start").disabled = items.length === 0;
 }
 
 function saveList() {

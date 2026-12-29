@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Írjunk bevásárlólistát! · Könnyebben</title><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/tools.js"></script></head>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Írjunk bevásárlólistát! · Könnyebben</title><link rel="stylesheet" href="../assets/site.css?v=6"><script defer src="../assets/tools.js"></script><script defer src="../assets/focus.js?v=6"></script></head>
 <body><a class="skip" href="#tartalom">Ugrás a tartalomra</a><header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav aria-label="Főmenü"><a href="./#eszkozok">Eszköztár</a></nav></div></header>
 <main id="tartalom" class="tool"><a href="./#eszkozok">← Vissza az eszköztárhoz</a><h1>Írjunk bevásárlólistát!</h1><p>Kövesd a négy lépést. A listádat itt az oldalon vagy egy papíron is összeírhatod.</p><div class="panel"><ol id="steps"><li>Nézd meg, mi van otthon.</li><li>Gondold át, mire lesz szükséged a következő napokban.</li><li>Írd le a hiányzó dolgokat egymás alá.</li><li>Tedd a listát a táskádba, vagy mentsd el a telefonodon.</li></ol><div data-interactive hidden><output id="step-status" aria-live="polite"></output><div class="controls"><button id="previous">Előző lépés</button><button id="next">Következő lépés</button></div></div></div><section class="panel shopping" data-interactive hidden aria-labelledby="shopping-title">
   <h2 id="shopping-title">Saját bevásárlólistám</h2>
@@ -9,8 +9,14 @@
     <div class="controls"><input id="item-name" required maxlength="120" placeholder="Például: 2 alma"><button>Hozzáadás</button></div>
   </form>
   <p id="list-status" role="status"></p>
-  <ul id="shopping-items"></ul>
+  <button id='focus-start' disabled>Bevásárlás indítása</button><ul id='shopping-items'></ul>
   <button type="button" id="print-list">Lista nyomtatása</button>
 </section>
-<script defer src="../assets/shopping.js"></script></main><footer>Könnyebben · Az Easier for All magyar kiadása</footer></body></html>
-
+<script defer src="../assets/shopping.js?v=6"></script><dialog id="focus-reader" aria-label="Bevásárlás">
+  <div class="reader-layout">
+    <div class="controls"><button id="leave">← Vissza</button><button id="fullscreen">Teljes képernyő</button></div>
+    <p id="focus-status" role="status"></p>
+    <p id="focus-text" tabindex="-1" aria-live="polite"></p>
+    <div class="controls"><button id="undo">Visszavonás</button><button id="done">Megvan ✓</button></div>
+  </div>
+</dialog></main><footer>Könnyebben · Az Easier for All magyar kiadása</footer></body></html>
