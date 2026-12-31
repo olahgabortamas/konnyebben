@@ -8,13 +8,21 @@
   <script defer src="../assets/focus.js?v=8"></script>
   <script defer src="../assets/pictures.js?v=12"></script>
   <script defer src="../assets/routines.js"></script>
-  <script defer src="../assets/guides.js?v=12"></script>
+  <link rel="stylesheet" href="../assets/personal.css">
+  <script defer src="../assets/personal.js"></script>
+  <script defer src="../assets/step-reader.js"></script>
+  <script defer src="../assets/guides.js?v=personal1"></script>
 <link rel="icon" href="../assets/smile.svg" type="image/svg+xml"></head>
 <body>
 <header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav><a href="./#eszkozok">← Eszköztár</a></nav></div></header>
 <main class="tool" id="tartalom">
   <h1>Lépésről lépésre</h1>
   <p>Mit szeretnél most csinálni?</p>
+  <div class="personal-actions">
+    <button id="new-guide">+ Új saját feladat</button>
+    <a href="napirend.html">Saját napirend →</a>
+  </div>
+  <p id="personal-note" role="status"></p>
   <div class="guide-filters">
     <label>Témakör<select id="categories"></select></label>
     <label>Keresés az összes feladat között<input id="search-guide" type="search" placeholder="Például: fogmosás"></label>
@@ -23,21 +31,35 @@
   <p id="result-count" role="status"></p>
   <div id="guides"></div>
   <noscript>Az útmutatókhoz engedélyezd a JavaScriptet.</noscript>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">Saját feladat</h2>
+      <p>A módosításokat és a képeket ez a böngésző tárolja ezen az eszközön.</p>
+      <label>A feladat neve<input id="routine-name" required maxlength="100" placeholder="Például: Indulás sétálni"></label>
+      <ol id="draft-steps"></ol>
+      <button type="button" id="add-step">+ Új lépés</button>
+      <p id="edit-error" role="alert"></p>
+      <div class="edit-actions">
+        <button type="button" id="remove-guide" hidden>Feladat törlése</button>
+        <button type="button" id="cancel-edit">Mégse</button>
+        <button id="save-guide">Mentés</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="focus-reader" aria-labelledby="guide-title">
     <div class="reader-layout">
       <div class="controls"><button id="leave">← Vissza</button><button id="fullscreen">Teljes képernyő</button></div>
-      <h2 id="guide-title"></h2>
-      <progress id="progress" aria-label="Haladás"></progress>
+      <h2 data-guide id="guide-title"></h2>
+      <progress data-guide id="progress" aria-label="Haladás"></progress>
       <p id="focus-status" role="status"></p>
-      <svg id="step-picture" viewBox="0 0 300 120" aria-hidden="true" fill="none" stroke="#222450" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+      <svg data-guide id="step-picture" viewBox="0 0 300 120" aria-hidden="true" fill="none" stroke="#222450" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+      <img id="step-photo" alt="" hidden>
       <p id="focus-text" tabindex="-1" aria-live="polite"></p>
-      <button id="listen">▶ Felolvasás</button>
-      <small id="audio-note" role="status"></small>
-      <div class="controls"><button id="prev-step">Előző</button><button id="next-step">Következő</button></div>
+      <button data-guide id="listen">▶ Felolvasás</button>
+      <small data-guide id="audio-note" role="status"></small>
+      <div data-guide class="controls"><button id="prev-step">Előző</button><button id="next-step">Következő</button></div>
     </div>
   </dialog>
 </main>
 </body>
 </html>
-
-

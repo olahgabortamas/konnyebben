@@ -66,7 +66,31 @@ function appendRow(item) {
     saveList();
     (nextFocus?.querySelector("input") || nameField).focus();
   };
-  row.append(label, remove);
+  row.append(label);
+  if (restartDay) {
+    const guide = guideStore.find(item.guideId);
+    if (guide) {
+      checkbox.dataset.guide = guide.id;
+      const run = document.createElement("button");
+      run.type = "button";
+      run.className = "run-linked";
+      run.textContent = "Lépések";
+      run.setAttribute("aria-label", item.name + " indítása lépésenként");
+      run.onclick = () => stepReader.open(guide, () => {
+        if (!checkbox.checked) checkbox.click();
+        document.getElementById("focus-reader").close();
+        checkbox.focus();
+      });
+      row.append(run);
+    }
+    const link = document.createElement("button");
+    link.type = "button";
+    link.textContent = guide ? "Módosítás" : "Lépések hozzáadása";
+    link.setAttribute("aria-label",link.textContent+": "+item.name);
+    link.onclick = () => editLink(item);
+    row.append(link);
+  }
+  row.append(remove);
   shoppingItems.append(row);
 }
 
@@ -79,15 +103,88 @@ document.querySelector("#add-item").onsubmit = event => {
     return;
   }
   const item = { name, done: false };
+  if (restartDay && guidePicker.value) {
+    item.guideId = guidePicker.value;
+    item.autoTitle = name === autoTitle;
+  }
   items.push(item);
   appendRow(item);
   saveList();
   nameField.value = "";
+  if (restartDay) {
+    guidePicker.value = "";
+    autoTitle = "";
+  }
   nameField.focus();
 };
 
 printButton.onclick = () => window.print();
-items.forEach(appendRow);
+const guidePicker = document.getElementById("routine-select");
+let autoTitle = "";
+function fillPicker(select) {
+  select.length = 1;
+  const groups = new Map();
+  for (const guide of guideStore.catalog()) {
+    if (!groups.has(guide.category)) {
+      const group = document.createElement("optgroup");
+      group.label = guide.category;
+      groups.set(guide.category,group);
+      select.append(group);
+    }
+    groups.get(guide.category).append(new Option(guide.title,guide.id));
+  }
+}
+function editLink(item) {
+  const dialog = document.getElementById("link-dialog");
+  const picker = document.getElementById("link-choice");
+  document.getElementById("link-title").textContent=item.name;
+  fillPicker(picker);
+  picker.value=guideStore.find(item.guideId)?.id || "";
+  document.getElementById("link-form").onsubmit=event=>{
+    event.preventDefault();
+    if (picker.value) {
+      item.guideId=picker.value;
+      if (item.autoTitle) item.name=guideStore.find(picker.value).title;
+    } else {
+      delete item.guideId;
+      delete item.autoTitle;
+    }
+    dialog.close();
+    saveList();
+    renderList();
+    shoppingItems.children[items.indexOf(item)].querySelector("input").focus();
+  };
+  dialog.showModal();
+}
+function renderList() {
+  shoppingItems.replaceChildren();
+  items.forEach(item=>{
+    const guide = restartDay && guideStore.find(item.guideId);
+    if (guide && item.autoTitle) item.name = guide.title;
+    appendRow(item);
+  });
+}
+if(restartDay){
+  fillPicker(guidePicker);
+  guidePicker.onchange=()=>{
+    if(!nameField.value.trim() || nameField.value===autoTitle){
+      autoTitle=guideStore.find(guidePicker.value)?.title || "";
+      nameField.value=autoTitle;
+    }
+  };
+  document.getElementById("link-cancel").onclick=()=>document.getElementById("link-dialog").close();
+  window.addEventListener("pageshow",event=>{
+    if (event.persisted) location.reload();
+  });
+  const linkedId = new URLSearchParams(location.hash.slice(1)).get("feladat");
+  if (guideStore.find(linkedId)) {
+    guidePicker.value=linkedId;
+    guidePicker.onchange();
+    nameField.focus();
+    history.replaceState(null,"",location.pathname+location.search);
+  }
+}
+renderList();
 updateSummary();
 
 

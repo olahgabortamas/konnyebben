@@ -1,23 +1,46 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saját napirend · Könnyebben</title><link rel="stylesheet" href="../assets/site.css?v=8"><script defer src="../assets/shopping.js?v=6"></script><script defer src="../assets/focus.js?v=8"></script><link rel="icon" href="../assets/smile.svg" type="image/svg+xml"></head>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saját napirend · Könnyebben</title><link rel="stylesheet" href="../assets/site.css?v=8"><script defer src="../assets/pictures.js?v=12"></script>
+  <script defer src="../assets/routines.js"></script>
+  <link rel="stylesheet" href="../assets/personal.css">
+  <script defer src="../assets/personal.js"></script>
+  <script defer src="../assets/step-reader.js"></script>
+  <script defer src="../assets/shopping.js?v=personal1"></script><script defer src="../assets/focus.js?v=personal1"></script><link rel="icon" href="../assets/smile.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#tartalom">Ugrás a tartalomra</a><header><div class="bar"><a class="brand" href="./"><i aria-hidden="true"></i>könnyebben<span>.</span></a><nav aria-label="Főmenü"><a href="./#eszkozok">← Eszköztár</a></nav></div></header>
 <main id="tartalom" class="tool"><h1>Saját napirend</h1>
-<p>Írd be a teendőidet abban a sorrendben, ahogy el szeretnéd végezni őket. Pipáld ki, amivel elkészültél.</p><section class="panel shopping"  aria-labelledby="shopping-title">
+<section class="panel shopping"  aria-labelledby="shopping-title">
   <h2 id="shopping-title">Mai teendőim</h2>
   <p id="storage-note">A listát ez a böngésző menti ezen az eszközön.</p>
+  <p id="personal-note" role="status"></p>
   <form id="add-item">
-    <label for="item-name">Mi a következő teendőd?</label>
+    <label for="routine-select">Válassz feladatot lépésekkel, vagy írj be egy teendőt.</label>
+    <select id="routine-select"><option value="">Egyszerű teendő</option></select>
+    <label for="item-name">Teendő neve</label>
     <div class="controls"><input id="item-name" required maxlength="120" placeholder="Például: Reggeli"><button>Hozzáadás</button></div>
   </form>
+  <a href="lepesek.html#sajat">Saját feladat készítése vagy módosítása →</a>
   <p id="list-status" role="status"></p>
   <button id='focus-start' disabled>Napirend indítása</button><ul id='shopping-items'></ul>
   <button type="button" id="print-list">Lista nyomtatása</button>
 <p id="next-task" role="status"></p><button id="restart-day" disabled>Új nap kezdése</button><p>Az új nap kezdetén a feladatok megmaradnak, a pipák eltűnnek.</p></section>
+<dialog id="link-dialog" aria-labelledby="link-title">
+  <form id="link-form">
+    <h2 id="link-title"></h2>
+    <label>Lépések kiválasztása<select id="link-choice"><option value="">Lépések nélkül</option></select></label>
+    <div class="controls"><button type="button" id="link-cancel">Mégse</button><button>Mentés</button></div>
+  </form>
+</dialog>
 <dialog id="focus-reader" aria-label="Napirend">
   <div class="reader-layout">
     <div class="controls"><button id="leave">← Vissza</button><button id="fullscreen">Teljes képernyő</button></div>
-    <p id="focus-status" role="status"></p>
-    <p id="focus-text" tabindex="-1" aria-live="polite"></p>
-    <div class="controls"><button id="undo">Visszavonás</button><button id="done">Kész ✓</button></div>
+      <h2 data-guide hidden id="guide-title"></h2>
+      <progress data-guide hidden id="progress" aria-label="Haladás"></progress>
+      <p id="focus-status" role="status"></p>
+      <svg data-guide hidden id="step-picture" viewBox="0 0 300 120" aria-hidden="true" fill="none" stroke="#222450" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+      <img id="step-photo" alt="" hidden>
+      <p id="focus-text" tabindex="-1" aria-live="polite"></p>
+      <button data-guide hidden id="listen">▶ Felolvasás</button>
+      <small data-guide hidden id="audio-note" role="status"></small>
+      <div data-guide hidden class="controls"><button id="prev-step">Előző</button><button id="next-step">Következő</button></div>
+    <div class="controls" id="daily-controls"><button id="undo">Visszavonás</button><button id="done">Kész ✓</button></div>
   </div>
 </dialog></main></body></html>

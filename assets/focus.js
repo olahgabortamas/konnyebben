@@ -57,6 +57,7 @@ if (cardOutput) {
     const next = boxes.find(box => !box.checked);
     focusStatus.textContent = "Kész: " + boxes.filter(box => box.checked).length + " / " + boxes.length;
     focusText.textContent = next ? next.nextElementSibling.textContent : "Minden kész!";
+    done.textContent = next?.dataset.guide ? "Lépések indítása" : "Kész ✓";
     done.disabled = !next;
     undo.disabled = !history.length;
     if (document.activeElement?.disabled) focusText.focus();
@@ -70,9 +71,14 @@ if (cardOutput) {
   done.onclick = () => {
     const box = document.querySelector("#shopping-items input:not(:checked)");
     if (!box) return;
-    history.push(box);
-    box.click();
-    showNext();
+    function complete() {
+      history.push(box);
+      box.click();
+      showNext();
+      focusText.focus();
+    }
+    if (box.dataset.guide) stepReader.open(guideStore.find(box.dataset.guide), complete);
+    else complete();
   };
   undo.onclick = () => {
     history.pop()?.click();
